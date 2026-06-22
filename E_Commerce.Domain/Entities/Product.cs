@@ -27,6 +27,7 @@ namespace E_Commerce.Domain.Entities
         public int TypeId { get; set; }
 
         // Navigation Properties
+        // Navigation Properties
         public ProductBrand Brand { get; set; } = null!;
 
         public ProductType Type { get; set; } = null!;
