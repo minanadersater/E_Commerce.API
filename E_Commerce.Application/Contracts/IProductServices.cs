@@ -1,0 +1,21 @@
+﻿using E_Commerce.Application.Common;
+using E_Commerce.Application.DTO.Products;
+using E_Commerce.Application.DTO_s.Products;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace E_Commerce.Application.Contracts
+{
+    public interface IProductServices
+    {
+        Task<Result<IReadOnlyList<ProductDto>>>GetAllProductsAsync(CancellationToken ct=default);
+        Task<Result<IReadOnlyList<BrandDto>>>GetAllProductBransAsync(CancellationToken ct=default);
+        Task<Result<IReadOnlyList<TypeDto>>>GetAllProductTypesAsync(CancellationToken ct=default);
+
+      //  Task<Result<IReadOnlyList<ProductDto>>> GetByIdAsync(int id, CancellationToken ct=default);
+        Task<Result<ProductDto>> GetByIdAsync(int id, CancellationToken ct = default);
+    }
+}

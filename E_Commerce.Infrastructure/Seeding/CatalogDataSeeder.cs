@@ -21,21 +21,20 @@ namespace E_Commerce.Infrastructure.Seeding
 
 
                 var SeedPath = Path.Combine(AppContext.BaseDirectory, "DataSeed");
-                await SeedIfEmptyAsync<ProductBrand>(SeedPath, "brand.json", ct);
+                await SeedIfEmptyAsync<ProductBrand>(SeedPath, "brands.json", ct);
                 await SeedIfEmptyAsync<ProductType>(SeedPath, "types.json", ct);
-                await SeedIfEmptyAsync<Product>(SeedPath, "product.json", ct);
+                await SeedIfEmptyAsync<Product>(SeedPath, "products.json", ct);
 
-                await dbContext.SaveChangesAsync(ct);
+                //await dbContext.SaveChangesAsync(ct);
             }
             catch (Exception ex)
             {
-                logger.LogError(ex, "faild to seed data");
+                logger.LogError(ex, "Failed to seed data");
                 throw;
             }
         }
         private async Task SeedIfEmptyAsync<T>(String root,string fileName,CancellationToken ct)where T : class
         {
-            if (await dbContext.Set<T>().AnyAsync(ct)) return;
             var filePath = Path.Combine(root, fileName);
             if(!File.Exists(filePath))
             {
@@ -49,7 +48,8 @@ namespace E_Commerce.Infrastructure.Seeding
             },ct);
 
             if(items?.Count() > 0) 
-                await dbContext.Set <T>().AddRangeAsync(items,ct); 
+                await dbContext.Set <T>().AddRangeAsync(items,ct);
+            await dbContext.SaveChangesAsync(ct);
         }
     }
 }

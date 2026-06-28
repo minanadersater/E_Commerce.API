@@ -1,28 +1,27 @@
 using Microsoft.EntityFrameworkCore;
 using E_Commerce.Infrastructure.Data;
+using E_Commerce.Infrastructure;
+using E_Commerce.API.Extentions;
+using E_Commerce.Application;
 
 namespace E_Commerce.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
-         
-            builder.Services.AddDbContext<StoreDbContext>(options =>
-            {
-
-                options.UseSqlServer(builder.Configuration
-                    .GetConnectionString("StoreDbConnections"));
-            });
-
             builder.Services.AddControllers();
+            builder.Services.AddInfrastructureServices(builder.Configuration);
+            builder.Services.AddApplicationInServices();
+
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+            await app.MigrationAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
