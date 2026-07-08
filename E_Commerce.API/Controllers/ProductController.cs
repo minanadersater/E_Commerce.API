@@ -13,9 +13,9 @@ namespace E_Commerce.API.Controllers
     {
         
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts(CancellationToken ct)
+        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts(int? brandId, int? typeId, CancellationToken ct)
          {
-            var Products = await productServices.GetAllProductsAsync();
+            var Products = await productServices.GetAllProductsAsync(brandId, typeId, ct);
             var Result = ToActionResult(Products);
 
             return Result;
@@ -31,10 +31,8 @@ namespace E_Commerce.API.Controllers
         [HttpGet("types")]
         public async Task<ActionResult<IReadOnlyList<TypeDto>>> GetAlltypes(CancellationToken ct)
         {
-            var types = await productServices.GetAllProductTypesAsync();
-            var Result = ToActionResult(types);
-
-            return Result;
+            var types = await productServices.GetAllProductTypesAsync(ct);
+            return ToActionResult<IReadOnlyList<TypeDto>>(types)    ;
         }
 
         [HttpGet("{id}")]

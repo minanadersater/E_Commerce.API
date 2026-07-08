@@ -1,5 +1,4 @@
-﻿
-using AutoMapper;
+﻿using AutoMapper;
 using E_Commerce.Application.DTO.Products;
 using E_Commerce.Application.DTO_s.Products;
 using E_Commerce.Domain.Entities;
@@ -21,7 +20,8 @@ namespace E_Commerce.Application.Profiles
             CreateMap<Product, ProductDto>()
 
                 .ForMember(dist => dist.BrandName, opt => opt.MapFrom(src => src.Brand.Name))
-                .ForMember(dist => dist.TypeName, opt => opt.MapFrom(src => src.Brand.Name));
+                .ForMember(dist => dist.TypeName, opt => opt.MapFrom(src => src.Brand.Name))
+                .ForMember(dist => dist.PictureUrl, opt => opt.MapFrom<PictureUrlResolver>());
         }
     }
 }

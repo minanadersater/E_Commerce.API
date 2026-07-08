@@ -14,7 +14,7 @@ namespace E_Commerce.Application
     {
         public static IServiceCollection AddApplicationInServices(this IServiceCollection services)
         {
-            services.AddAutoMapper(c => c.AddProfile(new ProductProfile()));
+            services.AddAutoMapper(c => c.AddProfile(new ProductProfile()),typeof(ApplicationServicesRegisteration).Assembly);
             services.AddScoped<IProductServices,ProductServices>(); 
             return services;
         }

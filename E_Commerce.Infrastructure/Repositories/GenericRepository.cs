@@ -33,9 +33,23 @@ namespace E_Commerce.Infrastructure.Repositories
             return await dbContext.Set<TEntity>().AsNoTracking().ToListAsync(ct);
         }
 
+        public async Task<IReadOnlyList<TEntity>> GetAllwithSpecificationsAsync(ISpecifications<TEntity, TKey> specifications, CancellationToken ct = default)
+        {
+
+            var Result = SpecificationEvaluator.CreateQuery<TEntity, TKey>(dbContext.Set<TEntity>(), specifications);
+            return await Result.ToListAsync(ct);
+            // return GetAllAsync(ct);
+        }
+
         public async Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default)
         {
             return await dbContext.Set<TEntity>().FindAsync(id, ct);
+        }
+
+        public async Task<TEntity?> GetByIdwithSpecificationsAsync(ISpecifications<TEntity, TKey> specifications, CancellationToken ct = default)
+        {
+            var query = SpecificationEvaluator.CreateQuery(dbContext.Set<TEntity>(), specifications);
+            return await query.FirstOrDefaultAsync(ct);
         }
 
         public void Update(TEntity entity)

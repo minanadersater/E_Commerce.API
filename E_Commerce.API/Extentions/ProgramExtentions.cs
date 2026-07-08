@@ -1,4 +1,5 @@
-﻿using E_Commerce.Infrastructure.Data;
+﻿using E_Commerce.Domain.Contracts;
+using E_Commerce.Infrastructure.Data;
 using E_Commerce.Infrastructure.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -28,14 +29,22 @@ namespace E_Commerce.API.Extentions
         public static async Task MigrationAndSeedAsync(this WebApplication app)
         {
 
-            using var scope = app.Services.CreateScope();// استخدم using برضو هنا
-            var dbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
-            var catalogLogger = scope.ServiceProvider.GetRequiredService<ILogger<CatalogDataSeeder>>();
+            var scope = app.Services.CreateScope();// استخدم using برضو هنا
+            var seeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Catalog");
 
-            await dbContext.Database.MigrateAsync(); // بدون شرط، آمن دايمًا
+            // var DbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
+            //var CatalogLogger = scope.ServiceProvider.GetRequiredService<ILogger<CatalogDataSeeder>>();
 
-            var catalogDataSeeder = new CatalogDataSeeder(dbContext, catalogLogger);
-            await catalogDataSeeder.SeedAsync();
+            ////  await dbContext.Database.MigrateAsync(); // بدون شرط، آمن دايمًا
+            //  //var pending = await dbContext.Database.GetAppliedMigrationsAsync();
+            //  //if(pending.Count()>0 ) 
+            //  //    await dbContext.Database.MigrateAsync();
+
+           // var catalogDataSeeder = new CatalogDataSeeder(DbContext,CatalogLogger);
+
+
+
+            await seeder.SeedAsync();
         }
     }
 }
