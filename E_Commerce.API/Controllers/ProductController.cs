@@ -2,6 +2,7 @@
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTO.Products;
 using E_Commerce.Application.DTO_s.Products;
+using E_Commerce.Application.Params;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
@@ -12,14 +13,15 @@ namespace E_Commerce.API.Controllers
     public class ProductController (IProductServices productServices): ApiBaseController
     {
         
-        [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts(int? brandId, int? typeId, CancellationToken ct)
-         {
-            var Products = await productServices.GetAllProductsAsync(brandId, typeId, ct);
-            var Result = ToActionResult(Products);
+        //[HttpGet]
+        //public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts(ProductQueryParams queryParams, CancellationToken ct)
+        // {
+        //    //var queryParams = new ProductQueryParams { };
+        //    var Products = await productServices.GetAllProductsAsync(queryParams, ct);
+        //    var Result = ToActionResult(Products);
 
-            return Result;
-        }
+        //    return Result;
+        //}
         [HttpGet("brands")]
         public async Task<ActionResult<IReadOnlyList<BrandDto>>> GetAllBrands(CancellationToken ct)
         {
@@ -35,6 +37,12 @@ namespace E_Commerce.API.Controllers
             return ToActionResult<IReadOnlyList<TypeDto>>(types)    ;
         }
 
+        [HttpGet]
+        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProductsAsync([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
+        {
+            var Data = await productServices.GetAllProductsAsync(queryParams, ct);
+            return ToActionResult<IReadOnlyList<ProductDto>>(Data);
+        }
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDto>> GetProductByID(int id ,CancellationToken ct)
         {

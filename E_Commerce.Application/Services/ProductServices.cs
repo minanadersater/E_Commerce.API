@@ -3,6 +3,7 @@ using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTO.Products;
 using E_Commerce.Application.DTO_s.Products;
+using E_Commerce.Application.Params;
 using E_Commerce.Application.Specifications;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities;
@@ -34,9 +35,9 @@ namespace E_Commerce.Application.Services
             return Result<IReadOnlyList<BrandDto>>.ok(mappedBrands);
         }
 
-        public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(int? brandId, int? typeId ,CancellationToken ct = default)
+        public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams, CancellationToken ct = default)
         {
-            var spec =new ProductSpecifications(brandId,typeId);
+            var spec =new ProductSpecifications(queryParams);
             var Products = await unitOfWork.GetRepository<Product, int>().GetAllwithSpecificationsAsync(spec, ct);
             var mappedProducts = mapper.Map<IReadOnlyList<Product>, IReadOnlyList<ProductDto>>(Products);
             return Result<IReadOnlyList<ProductDto>>.ok(mappedProducts);

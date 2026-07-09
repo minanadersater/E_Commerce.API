@@ -1,4 +1,5 @@
-﻿using E_Commerce.Domain.Entities;
+﻿using E_Commerce.Application.Params;
+using E_Commerce.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +10,35 @@ namespace E_Commerce.Application.Specifications
 {
     public class ProductSpecifications : BaseSpecifications<Product, int>
     {
-        public ProductSpecifications(int? brandId, int? typeId)
-            :base(P=> (!brandId.HasValue || P.BrandId == brandId) 
-            && (typeId.HasValue || P.TypeId == typeId))
+        public ProductSpecifications(ProductQueryParams queryParams)
+            :base(p => (!queryParams.BrandId.HasValue || p.BrandId == queryParams.BrandId) 
+            && (queryParams.typeId.HasValue || p.TypeId == queryParams.typeId)
+            && (string.IsNullOrEmpty(queryParams.SearchValue) || p.Name.ToLower().Contains(queryParams.SearchValue.ToLower()))
+
+
+            )
         {
             AddInclude(p => p.Brand);
             AddInclude(p => p.Type);
+            switch (queryParams.sort)
+            {
+                case ProductSortingOptions.NameAsc:
+                    AddOrderBy(p => p.Name);
+                    break;
+                case ProductSortingOptions.NameDesc:
+                    AddOrderByDesc(p => p.Name);
+                    break;
+                case ProductSortingOptions.PriceAsc:
+                    AddOrderBy(p => p.Price);
+                    break;
+                case ProductSortingOptions.PriceDesc:
+                    AddOrderByDesc(p => p.Price);
+                    break;
+                default:
+                    AddOrderBy(p => p.Name);
+                    break;
+            }
+
         }
 
         public ProductSpecifications(int id) : base(p => p.Id == id) 
