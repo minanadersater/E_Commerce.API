@@ -22,6 +22,18 @@ namespace E_Commerce.Application.Specifications
 
         public Expression<Func<TEntity, object>>? OrderByDesc { get; private set; }
 
+        public int Take { get; private set; }
+
+        public int Skip { get; private set; }
+
+        public bool IsPaginged { get; private set; }
+        public void ApplyPagination(int pageindex, int pageSize)
+        {        
+            IsPaginged = true;
+            Skip = (pageindex - 1) * pageSize;
+            Take = pageSize;
+        }
+
         public void AddOrderByDesc(Expression<Func<TEntity, object>>? orderByDescExpression)
         =>  OrderByDesc = orderByDescExpression;
 

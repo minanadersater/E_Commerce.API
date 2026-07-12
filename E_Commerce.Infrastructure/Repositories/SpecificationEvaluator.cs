@@ -33,7 +33,10 @@ namespace E_Commerce.Infrastructure.Repositories
             {
                 query = query.OrderByDescending(specifications.OrderByDesc);
             }
-
+            if (specifications.IsPaginged)
+            {
+                query = query.Skip(specifications.Skip).Take(specifications.Take);
+            }
             return query;
         }
     }

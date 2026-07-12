@@ -11,12 +11,12 @@ namespace E_Commerce.Application.Specifications
     public class ProductSpecifications : BaseSpecifications<Product, int>
     {
         public ProductSpecifications(ProductQueryParams queryParams)
-            :base(p => (!queryParams.BrandId.HasValue || p.BrandId == queryParams.BrandId) 
-            && (queryParams.typeId.HasValue || p.TypeId == queryParams.typeId)
-            && (string.IsNullOrEmpty(queryParams.SearchValue) || p.Name.ToLower().Contains(queryParams.SearchValue.ToLower()))
-
-
-            )
+            : base(p =>
+                    (!queryParams.BrandId.HasValue || p.BrandId == queryParams.BrandId)
+                     && (!queryParams.typeId.HasValue || p.TypeId == queryParams.typeId)
+                     && (string.IsNullOrEmpty(queryParams.SearchValue)
+                     || p.Name.ToLower().Contains(queryParams.SearchValue.ToLower()))
+        )
         {
             AddInclude(p => p.Brand);
             AddInclude(p => p.Type);
@@ -38,6 +38,7 @@ namespace E_Commerce.Application.Specifications
                     AddOrderBy(p => p.Name);
                     break;
             }
+            ApplyPagination(queryParams.PageIndex, queryParams.PageSize);
 
         }
 

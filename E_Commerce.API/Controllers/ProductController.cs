@@ -38,10 +38,10 @@ namespace E_Commerce.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProductsAsync([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProductsAsync([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
         {
             var Data = await productServices.GetAllProductsAsync(queryParams, ct);
-            return ToActionResult<IReadOnlyList<ProductDto>>(Data);
+            return ToActionResult<PaginatedResult<ProductDto>>(Data);
         }
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDto>> GetProductByID(int id ,CancellationToken ct)
