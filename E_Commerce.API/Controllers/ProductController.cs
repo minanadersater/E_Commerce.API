@@ -1,4 +1,5 @@
-﻿using E_Commerce.Application.Common;
+﻿using E_Commerce.API.Attributes;
+using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTO.Products;
 using E_Commerce.Application.DTO_s.Products;
@@ -38,6 +39,7 @@ namespace E_Commerce.API.Controllers
         }
 
         [HttpGet]
+        [RedisCache(500000)] // Cache for 5 minutes 
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProductsAsync([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
         {
             var Data = await productServices.GetAllProductsAsync(queryParams, ct);

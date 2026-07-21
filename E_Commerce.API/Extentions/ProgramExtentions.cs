@@ -29,8 +29,17 @@ namespace E_Commerce.API.Extentions
         public static async Task MigrationAndSeedAsync(this WebApplication app)
         {
 
-            var scope = app.Services.CreateScope();// استخدم using برضو هنا
+            var scope = app.Services.CreateScope();
             var seeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Catalog");
+
+            await seeder.SeedAsync();
+
+
+           
+            var Identityseeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Identity");
+
+            await Identityseeder.SeedAsync();
+
 
             // var DbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
             //var CatalogLogger = scope.ServiceProvider.GetRequiredService<ILogger<CatalogDataSeeder>>();
@@ -40,11 +49,10 @@ namespace E_Commerce.API.Extentions
             //  //if(pending.Count()>0 ) 
             //  //    await dbContext.Database.MigrateAsync();
 
-           // var catalogDataSeeder = new CatalogDataSeeder(DbContext,CatalogLogger);
+            // var catalogDataSeeder = new CatalogDataSeeder(DbContext,CatalogLogger);
 
 
 
-            await seeder.SeedAsync();
         }
     }
 }

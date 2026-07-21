@@ -17,6 +17,8 @@ namespace E_Commerce.Application
             services.AddAutoMapper(c => c.AddProfile(new ProductProfile()),typeof(ApplicationServicesRegisteration).Assembly);
             services.AddScoped<IProductServices,ProductServices>(); 
             services.AddScoped<IBasketServices,BasketServices>();
+            services.AddScoped<ICacheServices, CacheServices>();
+          
             return services;
         }
 
