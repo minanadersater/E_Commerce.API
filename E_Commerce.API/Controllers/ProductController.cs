@@ -4,6 +4,7 @@ using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTO.Products;
 using E_Commerce.Application.DTO_s.Products;
 using E_Commerce.Application.Params;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
@@ -39,6 +40,7 @@ namespace E_Commerce.API.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         [RedisCache(500000)] // Cache for 5 minutes 
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProductsAsync([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
         {

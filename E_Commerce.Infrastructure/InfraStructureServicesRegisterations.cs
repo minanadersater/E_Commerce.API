@@ -4,35 +4,22 @@ using E_Commerce.Domain.Entities.Identity;
 using E_Commerce.Infrastructure.Data;
 using E_Commerce.Infrastructure.Repositories;
 using E_Commerce.Infrastructure.Seeding;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
 using StackExchange.Redis;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace E_Commerce.Infrastructure
 {
     public static class InfraStructureServicesRegisterations
     {
-        public static IServiceCollection AddInfrastructureServices(this IServiceCollection services,IConfiguration configuration)
+        public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
         {
-
-            //services.AddDbContext<StoreDbContext>(options =>
-            //{
-            //    options.UseSqlServer(configuration.GetConnectionString("StoreDbConnections"));
-            //});
-            //services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("Catalog");
-            //services.AddScoped<IUnitOfWork, UnitOfWork>();
-            //return services;
-
-
-
-
             services.AddDbContext<StoreDbContext>(options =>
             {
                 options.UseSqlServer(
@@ -68,9 +55,40 @@ namespace E_Commerce.Infrastructure
             {
                 return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection"));
             });
+
             services.AddScoped<IBasketRepository, BasketRepository>();
             services.AddScoped<ICacheRepository, CacheRepository>();
-            services.AddIdentityCore<ApplicationUser>().AddRoles<IdentityRole>().AddEntityFrameworkStores<StoreIdentityDbContext>();
+
+            services.AddIdentityCore<ApplicationUser>()
+                .AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<StoreIdentityDbContext>();
+
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(options =>
+            {
+                options.SaveToken = true;
+                options.RequireHttpsMetadata = true;
+                options.TokenValidationParameters = new TokenValidationParameters()
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    RequireExpirationTime = true,
+
+                    ValidIssuer = configuration.GetSection("JWT")["Issuer"],
+                    ValidAudience = configuration.GetSection("JWT")["Audienc"],
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(configuration.GetSection("JWT")["SecretKey"]!))
+                };
+            });
+
+            services.AddAuthorization();
 
             return services;
         }

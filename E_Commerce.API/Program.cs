@@ -1,6 +1,7 @@
 using E_Commerce.API.Extentions;
 using E_Commerce.Application;
 using E_Commerce.Application.Profiles;
+using E_Commerce.Application.Services;
 using E_Commerce.Infrastructure;
 using E_Commerce.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@ namespace E_Commerce.API
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
+            builder.Services.Configure<JWTSettings>(builder.Configuration.GetSection("JWT"));
             var app = builder.Build();
             await app.MigrationAndSeedAsync();
 
@@ -39,6 +41,8 @@ namespace E_Commerce.API
                 RequestPath = "/Files"
             });
             app.UseHttpsRedirection();
+
+            app.UseAuthentication();
 
             app.UseAuthorization();
 
